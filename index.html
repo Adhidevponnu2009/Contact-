@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact Us</title>
+  <meta name="description" content="Contact us — send a message" />
+
+  <style>
+    :root{
+      --bg:#f6f8fb; --card:#ffffff; --accent:#0066ff; --muted:#6b7280; --radius:12px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background:linear-gradient(180deg, #eef2ff 0%, var(--bg) 100%);
+      color:#0f172a;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:36px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      min-height:100vh;
+    }
+
+    .container{
+      width:100%;
+      max-width:980px;
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:28px;
+      align-items:start;
+    }
+
+    @media (max-width:880px){
+      .container{ grid-template-columns: 1fr; padding:18px; }
+    }
+
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow: 0 6px 30px rgba(15,23,42,0.08);
+      padding:28px;
+    }
+
+    .hero{
+      padding:32px;
+    }
+    h1{ margin:0 0 8px; font-size:26px; letter-spacing:-0.2px;}
+    p.lead{ margin:0 0 20px; color:var(--muted); }
+
+    form{
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+
+    label{ font-size:13px; color:#0f172a; display:flex; flex-direction:column; gap:8px; font-weight:600; }
+    input[type="text"], input[type="email"], textarea, select{
+      padding:12px 14px;
+      border-radius:10px;
+      border:1px solid #e6e9ef;
+      font-size:15px;
+      background: #fff;
+      outline:none;
+    }
+    textarea{ min-height:120px; resize:vertical; }
+
+    .row{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    @media (max-width:520px){ .row{grid-template-columns:1fr} }
+
+    .muted{ font-size:13px; color:var(--muted); }
+
+    .actions{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+
+    button.primary{
+      background:var(--accent);
+      color:#fff;
+      border:0;
+      padding:12px 16px;
+      border-radius:10px;
+      font-weight:600;
+      cursor:pointer;
+    }
+    button.secondary{
+      background:transparent;
+      color:var(--accent);
+      border:1px solid rgba(0,102,255,0.14);
+      padding:10px 14px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:600;
+    }
+
+    .status{
+      font-size:14px;
+      color:var(--muted);
+    }
+
+    .contact-info{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      font-size:14px;
+    }
+    .contact-info .item{ display:flex; gap:10px; align-items:flex-start; }
+    .contact-info strong{ display:block; font-weight:700; }
+
+    /* small helpful styles */
+    .error{ border-color:#ff4d4f !important; box-shadow: 0 0 0 4px rgba(255,77,79,0.06); }
+    .hidden{ display:none !important; }
+  </style>
+</head>
+<body>
+  <main class="container" role="main">
+    <section class="card hero" aria-labelledby="contact-heading">
+      <h1 id="contact-heading">Contact Us</h1>
+      <p class="lead">Have a question, feedback or want to collaborate? Send us a message and we’ll get back to you within 1–2 business days.</p>
+
+      <form id="contactForm" novalidate>
+        <div class="row">
+          <label>
+            Full name
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="Your full name" required>
+          </label>
+          <label>
+            Email
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
+          </label>
+        </div>
+
+        <label>
+          Subject
+          <input id="subject" name="subject" type="text" placeholder="What is this about?" required>
+        </label>
+
+        <label>
+          Message
+          <textarea id="message" name="message" placeholder="Write your message..." required></textarea>
+        </label>
+
+        <label class="muted">
+          Topic (optional)
+          <select id="topic" name="topic">
+            <option value="">— Select (optional) —</option>
+            <option>General</option>
+            <option>Support</option>
+            <option>Partnership</option>
+            <option>Billing</option>
+          </select>
+        </label>
+
+        <div class="actions">
+          <button type="submit" class="primary">Send message</button>
+          <button type="button" id="clearBtn" class="secondary">Clear</button>
+          <div id="formStatus" class="status" aria-live="polite"></div>
+        </div>
+
+        <!-- fallback for no-JS (mailto). This link will be updated by JS to include form values. -->
+        <noscript>
+          <p class="muted">JavaScript is disabled — please email us at <a href="mailto:hello@example.com">hello@example.com</a>.</p>
+        </noscript>
+      </form>
+    </section>
+
+    <aside class="card">
+      <div class="contact-info" aria-label="Contact information">
+        <div>
+          <strong>Our school</strong>
+          <div class="muted">St.George HSS</div>
+        </div>
+
+        <div class="item">
+          <div>
+            <strong>Support</strong>
+            <div class="muted">adhidevponnu5@gmail.com</div>
+            <div class="muted">Mon–Fri, 9am–6pm</div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div>
+            <strong>Phone</strong>
+            <div class="muted">+91 96569 63001</div>
+          </div>
+        </div>
+
+        <hr />
+
+        <p class="muted" style="font-size:13px">
+          By contacting us you agree to our <a href="#">privacy policy</a>.
+        </p>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    // Simple client-side validation + submit via fetch to /api/contact
+    (function(){
+      const form = document.getElementById('contactForm');
+      const statusEl = document.getElementById('formStatus');
+      const clearBtn = document.getElementById('clearBtn');
+
+      function setStatus(text, isError){
+        statusEl.textContent = text;
+        statusEl.style.color = isError ? '#c0392b' : '#0b6623';
+      }
+
+      function validateEmail(email){
+        // simple RFC-ish check — adequate client-side
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      }
+
+      function validateForm(data){
+        const errors = {};
+        if(!data.name || data.name.trim().length < 2) errors.name = "Enter your name.";
+        if(!data.email || !validateEmail(data.email)) errors.email = "Enter a valid email.";
+        if(!data.subject || data.subject.trim().length < 3) errors.subject = "Subject is too short.";
+        if(!data.message || data.message.trim().length < 8) errors.message = "Message is too short.";
+        return errors;
+      }
+
+      function showFieldErrors(errors){
+        ['name','email','subject','message'].forEach(id=>{
+          const el = document.getElementById(id);
+          if(el) el.classList.toggle('error', !!errors[id]);
+          if(errors[id]) el.setAttribute('aria-invalid','true'); else el.removeAttribute('aria-invalid');
+        });
+      }
+
+      clearBtn.addEventListener('click', ()=> {
+        form.reset();
+        showFieldErrors({});
+        setStatus('', false);
+      });
+
+      form.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        setStatus('Sending…', false);
+
+        const data = {
+          name: (document.getElementById('name').value || '').trim(),
+          email: (document.getElementById('email').value || '').trim(),
+          subject: (document.getElementById('subject').value || '').trim(),
+          message: (document.getElementById('message').value || '').trim(),
+          topic: (document.getElementById('topic').value || '').trim(),
+          sentAt: new Date().toISOString()
+        };
+
+        const errors = validateForm(data);
+        if(Object.keys(errors).length){
+          showFieldErrors(errors);
+          setStatus('Please correct the highlighted fields.', true);
+          return;
+        } else {
+          showFieldErrors({});
+        }
+
+        try {
+          // POST to your backend endpoint
+          const resp = await fetch('/api/contact', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(data),
+          });
+
+          if(resp.ok){
+            const json = await resp.json().catch(()=>({}));
+            setStatus(json.message || 'Message sent — thank you!', false);
+            form.reset();
+          } else {
+            const j = await resp.json().catch(()=>null);
+            const msg = (j && j.error) ? j.error : `Server error: ${resp.status}`;
+            throw new Error(msg);
+          }
+        } catch (err) {
+          console.error(err);
+          setStatus('Failed to send message. Try again later or email hello@example.com', true);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
